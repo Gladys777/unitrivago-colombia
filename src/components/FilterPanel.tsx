@@ -352,6 +352,7 @@ export default function FilterPanel({
               modality: "",
               category: "",
               city: "",
+              country: "",
               cityQuery: "",
               countryQuery: "",
               type: "",

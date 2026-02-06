@@ -114,12 +114,18 @@ const mini = useMemo(() => {
 }, [allHits]);
 
   const cities = useMemo(
-    () => Array.from(new Set(universities.map((u) => u.city))).filter(Boolean).sort(),
+    () =>
+      Array.from(new Set(universities.map((u) => (u.city || "").trim())))
+        .filter((c): c is string => Boolean(c))
+        .sort(),
     [universities]
   );
 
   const countries = useMemo(
-    () => Array.from(new Set(universities.map((u) => u.country))).filter(Boolean).sort(),
+    () =>
+      Array.from(new Set(universities.map((u) => (u.country || "").trim())))
+        .filter((c): c is string => Boolean(c))
+        .sort(),
     [universities]
   );
 
